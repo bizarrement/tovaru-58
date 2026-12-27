@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>LOC CHANGER — installer Clash Mi en 3 boutons</title>
+  <meta name="description" content="Installer Clash Mi, ajouter le profil LOC-CHANGER et le connecter, sur l'iPhone.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .v { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; padding: 20px 18px 60px; }
+    .v h1 { font-size: 28px; line-height: 1.15; margin: 14px 0 6px; }
+    .v p { color: var(--t2); margin: 6px 0; }
+    .v section { background: var(--s1); border: 1px solid var(--border2); border-radius: var(--r); padding: 16px; margin: 14px 0; }
+    .v .go { display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 17px; color: #fff; background: var(--accent); border-radius: 14px; padding: 15px 12px; margin-bottom: 8px; }
+    .v b { color: var(--t1); }
+    .v .warn { border-left: 3px solid var(--warn); padding: 8px 12px; border-radius: 8px; background: rgba(242,181,82,.08); }
+    .v details summary { cursor: pointer; font-weight: 650; padding: 4px 0; }
+    .v code { display: block; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; background: var(--s3); border-radius: 10px; padding: 10px; margin: 8px 0; color: var(--t1); }
+    .v button { width: 100%; font: inherit; font-weight: 650; color: var(--t1); background: var(--s3); border: 1px solid var(--border2); border-radius: 12px; padding: 12px; }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <header class="top"><a class="brand" href="./"><img src="logo.svg" width="30" height="30" alt=""><span><b>LOC CHANGER</b><small>Clash Mi</small></span></a></header>
+  <main class="v">
+    <h1>Trois boutons, dans l'ordre</h1>
+    <p>Ouvrez cette page <b>sur l'iPhone</b>, en Wi-Fi. À faire une seule fois.</p>
+    <section>
+      <a class="go" href="https://apps.apple.com/app/id6744321968">1. Installer Clash Mi</a>
+      <p>Gratuit, sur l'App Store. Installez-le, puis <b>revenez sur cette page</b>.</p>
+    </section>
+    <section>
+      <a class="go" href="clashmi://install-config?url=https%3A%2F%2Fbizarrement.github.io%2Ftovaru-58%2FLOC-CHANGER.yaml&amp;name=LOC-CHANGER&amp;overwrite=false">2. Ajouter le profil</a>
+      <p>Touchez <b>Ouvrir</b>. Tout est déjà rempli : touchez <b>✓</b> en haut à droite, puis choisissez <b>LOC-CHANGER</b>.</p>
+    </section>
+    <section>
+      <a class="go" href="clashmi://connect">3. Connecter</a>
+      <p>La première fois, touchez <b>Autoriser</b> et tapez le code de l'iPhone. Ouvrez ensuite <b>LOC CHANGER</b> : c'est prêt.</p>
+    </section>
+    <p class="warn">Vous aviez WireGuard ? Coupez-le d'abord, avec son « Activation à la demande ». L'iPhone n'accepte qu'un VPN à la fois.</p>
+    <section>
+      <details>
+        <summary>Le bouton 2 ne marche pas ?</summary>
+        <p>Vérifiez que Clash Mi est installé. Sinon, copiez ce lien, puis dans Clash Mi : <b>+</b> › <b>Add Profile Link</b> › collez › <b>✓</b>.</p>
+        <code id="lien">https://bizarrement.github.io/tovaru-58/LOC-CHANGER.yaml</code>
+        <button type="button" id="copier">Copier le lien</button>
+      </details>
+    </section>
+    <p>Votre Internet ne passe pas par ce tunnel : il reste dans l'iPhone et ne contient aucun serveur.</p>
+    <p><a href="tuto.html#4g">Dehors, sans Wi-Fi : que faire ?</a></p>
+  </main>
+  <footer><p><b>LOC CHANGER</b> · Created by Asko</p></footer>
+  <script>
+    document.getElementById("copier").addEventListener("click", async (e) => {
+      const lien = document.getElementById("lien");
+      try { await navigator.clipboard.writeText(lien.textContent); e.target.textContent = "Lien copié"; }
+      catch { getSelection().selectAllChildren(lien); e.target.textContent = "Lien sélectionné : touchez Copier"; }
+    });
+  </script>
+</body>
+</html>

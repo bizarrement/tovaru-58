@@ -61,6 +61,7 @@
     .cc .tile { aspect-ratio: 1; border-radius: 16px; background: rgba(255,255,255,.14); display: grid; place-items: center; font-size: 22px; }
     .cc .tile.on { background: #ff9f0a; }
     .pip { position: absolute; right: 10px; top: 46px; width: 92px; padding: 6px; border-radius: 9px; background: #111; border: 1px solid #333; font-size: 9px; text-align: center; z-index: 2; }
+    .t-go { display: block; text-decoration: none; color: #fff; font-size: 16px; padding: 14px; margin: 12px 0; }
   </style>
 </head>
 <body>
@@ -75,7 +76,7 @@
       <h1>Changer la position de son iPhone, pas à pas</h1>
       <p>Installation une fois avec l'ordinateur, puis tout se fait sur l'iPhone : appairage sans PC, téléportation en Wi-Fi comme en 4G/5G. Comptez 10 minutes la première fois.</p>
       <div class="t-toc">
-        <a href="#install">1 · Installer</a><a href="#wireguard">2 · WireGuard</a><a href="#appairer">3 · Appairer sans PC</a><a href="#wifi">4 · Se téléporter (Wi-Fi)</a><a href="#4g">5 · En 4G/5G</a><a href="#aide">Problèmes</a>
+        <a href="#install">1 · Installer</a><a href="#vpn">2 · Clash Mi</a><a href="#appairer">3 · Appairer sans PC</a><a href="#wifi">4 · Se téléporter (Wi-Fi)</a><a href="#4g">5 · En 4G/5G</a><a href="#aide">Problèmes</a>
       </div>
     </section>
 
@@ -161,30 +162,57 @@
       </div>
     </section>
 
-    <!-- 2. WIREGUARD -->
-    <section class="t-part" id="wireguard">
-      <h2><span class="n">2</span>Installer et activer WireGuard (obligatoire)</h2>
-      <p class="lead">Un tunnel local, à l'intérieur de l'iPhone : votre Internet ne passe pas dedans et reste aussi rapide.</p>
+    <!-- 2. CLASH MI -->
+    <section class="t-part" id="vpn">
+      <span id="wireguard"></span>
+      <h2><span class="n">2</span>Installer Clash Mi et le connecter (obligatoire)</h2>
+      <p class="lead">Trois boutons à toucher <b>sur l'iPhone</b>, une seule fois. Rien à copier. Votre Internet ne passe pas dedans.</p>
+      <div class="t-note">Vous aviez WireGuard ? Coupez-le d'abord, avec son « Activation à la demande » : l'iPhone n'accepte qu'un VPN à la fois.</div>
+
       <div class="t-step">
         <div>
-          <ol>
-            <li>Installez <b>WireGuard</b> depuis l'App Store (gratuit).</li>
-            <li>Dans LOC CHANGER, touchez <b>Ajouter le profil</b> (sur l'accueil ou dans le guide de démarrage), choisissez <b>WireGuard</b>, puis Autoriser.</li>
-            <li>Dans WireGuard, activez <b>LOC-CHANGER</b>. Dans le profil, « Activation à la demande » : cochez <b>Wi-Fi</b> et <b>Cellulaire</b>.</li>
-          </ol>
-          <div class="t-note t-ok">Dans LOC CHANGER, la carte « Tunnel WireGuard » passe au vert : « Actif ».</div>
+          <h3><span class="k">2.1</span>Installer Clash Mi</h3>
+          <p>Gratuit, sur l'App Store. Installez-le, puis revenez ici.</p>
+          <a class="btn red t-go" href="https://apps.apple.com/app/id6744321968">1. Installer Clash Mi</a>
         </div>
         <div class="phone"><div class="scr">
-          <div class="sb"><span>9:41</span><span>●●● VPN</span></div>
-          <div class="nav"><small>‹ WireGuard</small>LOC-CHANGER</div>
-          <div class="grp"><div class="row hl">Actif<span class="sw"></span></div></div>
-          <div style="color:#8e8e93;padding:8px 14px 0;font-size:9px">PAIR</div>
-          <div class="grp">
-            <div class="row">Point de terminaison<span class="v">127.0.0.1:51821</span></div>
-            <div class="row">IP autorisées<span class="v">10.7.0.1/32</span></div>
+          <div class="sb"><span>9:41</span><span>●●● Wi-Fi</span></div>
+          <div class="nav"><small>‹ App Store</small>Clash Mi</div>
+          <div class="grp"><div class="row"><span class="ic" style="background:#fff;color:#1c1c1e">C</span>Clash Mi<span class="v hl tap" style="padding:4px 10px;color:#0a84ff;font-weight:700">Obtenir</span></div></div>
+        </div></div>
+      </div>
+
+      <div class="t-step">
+        <div>
+          <h3><span class="k">2.2</span>Ajouter le profil</h3>
+          <ol>
+            <li>Touchez le bouton ci-dessous, puis <b>Ouvrir</b> : Clash Mi s'affiche avec le lien déjà rempli.</li>
+            <li>Touchez <b>✓</b> en haut à droite.</li>
+            <li>Choisissez le profil <b>LOC-CHANGER</b>.</li>
+          </ol>
+          <a class="btn red t-go" href="clashmi://install-config?url=https%3A%2F%2Fbizarrement.github.io%2Ftovaru-58%2FLOC-CHANGER.yaml&amp;name=LOC-CHANGER&amp;overwrite=false">2. Ajouter le profil</a>
+          <p>Le bouton ne marche pas ? Dans Clash Mi : <b>+</b> › <b>Add Profile Link</b>, puis collez ce lien :<br><code style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all">https://bizarrement.github.io/tovaru-58/LOC-CHANGER.yaml</code></p>
+        </div>
+        <div class="phone"><div class="scr">
+          <div class="sb"><span>9:41</span><span>●●● Wi-Fi</span></div>
+          <div class="nav" style="display:flex;justify-content:space-between"><span>‹</span><span class="hl tap" style="padding:2px 30px 2px 10px">✓</span></div>
+          <div class="grp"><div class="row">LOC-CHANGER</div><div class="row" style="overflow-wrap:anywhere;color:#8e8e93">https://…/LOC-CHANGER.yaml</div></div>
+        </div></div>
+      </div>
+
+      <div class="t-step">
+        <div>
+          <h3><span class="k">2.3</span>Connecter</h3>
+          <p>La première fois, l'iPhone demande d'ajouter un VPN : touchez <b>Autoriser</b> et tapez votre code. Ensuite, un seul geste suffit.</p>
+          <a class="btn red t-go" href="clashmi://connect">3. Connecter</a>
+          <div class="t-note t-ok">« VPN » s'affiche en haut de l'iPhone. Vous pouvez ouvrir LOC CHANGER.</div>
+        </div>
+        <div class="phone"><div class="scr">
+          <div class="sb"><span>9:41</span><span>●●● Wi-Fi</span></div>
+          <div style="margin:auto 14px;text-align:center">
+            <div style="font-size:13px;font-weight:700;margin-bottom:10px">« Clash Mi » souhaite ajouter des configurations VPN</div>
+            <div class="grp"><div class="row hl tap" style="justify-content:center;color:#0a84ff;font-weight:600">Autoriser</div><div class="row" style="justify-content:center;color:#0a84ff">Refuser</div></div>
           </div>
-          <div style="color:#8e8e93;padding:8px 14px 0;font-size:9px">ACTIVATION À LA DEMANDE</div>
-          <div class="grp"><div class="row">Wi-Fi<span class="sw"></span></div><div class="row">Cellulaire<span class="sw"></span></div></div>
         </div></div>
       </div>
     </section>
@@ -275,16 +303,17 @@
     <!-- 5. 4G/5G -->
     <section class="t-part" id="4g">
       <h2><span class="n">5</span>Dehors, en 4G/5G</h2>
-      <p class="lead"><b>La première connexion se fait toujours en Wi-Fi.</b> Attendez « Prêt », puis sortez : la 4G/5G marche sans limite de temps, <b>tant que l'app reste ouverte</b>. Si vous fermez l'app ou redémarrez l'iPhone dehors, il faut de nouveau du Wi-Fi : le partage de connexion d'un autre téléphone suffit. Sans Wi-Fi du tout, essayez le mode avion ci-dessous. Il ne marche pas sur tous les iPhone, notamment avec iOS 27.</p>
+      <p class="lead"><b>Déjà connecté en Wi-Fi ?</b> Sortez, rien à faire : ça continue en 4G/5G, <b>tant que l'app reste ouverte</b>. <b>App fermée ou pas encore connectée ?</b> Le mode avion remplace le Wi-Fi, quelques secondes suffisent.</p>
       <div class="t-step">
         <div>
           <ol>
-            <li>WireGuard reste <b>activé</b>.</li>
-            <li>Ouvrez le <b>Centre de contrôle</b> (glisser depuis le coin en haut à droite) et activez le <b>mode avion</b> ✈.</li>
+            <li><b>Clash Mi</b> est connecté (« VPN » en haut de l'écran, ou bouton « Connecter » dans LOC CHANGER). WireGuard ne convient pas : il s'arrête en mode avion.</li>
+            <li>Ouvrez <b>LOC CHANGER</b> et restez dedans.</li>
+            <li>Ouvrez le <b>Centre de contrôle</b> (glisser depuis le coin en haut à droite) et activez le <b>mode avion</b> ✈, Wi-Fi coupé.</li>
             <li>LOC CHANGER se connecte <b>tout seul</b> et affiche « Connecté en mode avion ».</li>
             <li>Désactivez le mode avion : <b>la position et la 4G/5G restent actives</b>. Téléportez-vous depuis la Carte.</li>
           </ol>
-          <div class="t-note">Déjà connecté en Wi-Fi avant de sortir ? La connexion peut continuer en 4G/5G. Si elle se coupe hors Wi-Fi, LOC CHANGER affiche la marche à suivre : repassez en Wi-Fi un instant.</div>
+          <div class="t-note">Toujours rien ? Vérifiez que Clash Mi est bien connecté, puis recommencez.</div>
         </div>
         <div class="phone"><div class="scr" style="background:linear-gradient(#1a1a1d,#0b0b0c)">
           <div class="sb"><span>9:41</span><span>✈ VPN</span></div>
@@ -303,10 +332,12 @@
         <div>
           <h3>Le PC ne voit pas l'iPhone</h3>
           <p>Ouvrez iTunes ou « Appareils Apple », changez de câble ou de prise USB, déverrouillez l'iPhone et touchez « Se fier ».</p>
-          <h3>« Tunnel WireGuard inactif » ou voyants gris</h3>
-          <p>Ouvrez WireGuard et activez LOC-CHANGER, puis « Tester la connexion ».</p>
+          <h3>« Tunnel inactif » ou voyants gris</h3>
+          <p>Ouvrez Clash Mi et connectez LOC-CHANGER, puis « Tester la connexion ». Si WireGuard est allumé, coupez-le.</p>
+          <h3>« No host specified in URI » dans Clash Mi</h3>
+          <p>Le contenu du profil a été collé à la place du lien. Effacez la case et utilisez le bouton « Ajouter le profil » (<a href="#vpn">étape 2</a>).</p>
           <h3>« refuse la connexion : sans Wi-Fi… mode avion »</h3>
-          <p>Vous êtes en 4G/5G : connectez-vous en Wi-Fi un instant, ou suivez l'étape 5 (mode avion).</p>
+          <p>Vous êtes en 4G/5G : suivez l'<a href="#4g">étape 5</a> (mode avion quelques secondes).</p>
           <h3>« L'iPhone ne reconnaît pas cet appairage »</h3>
           <p>Refaites l'étape 3 (Appairer sur l'iPhone), en Wi-Fi.</p>
           <h3>« Image développeur absente »</h3>

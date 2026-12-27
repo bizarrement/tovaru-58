@@ -27,7 +27,7 @@ SOURCES = {
     "latest-ios.json.sig": "https://github.com/bizarrement/tovaru-58/releases/latest/download/latest-ios.json.sig",
     "licences.json": "https://github.com/bizarrement/brelkin-41/releases/download/licences/licences.json",
 }
-PAGE_FILES = ["index.html", "tuto.html", "style.css", "app.js",
+PAGE_FILES = ["index.html", "tuto.html", "vpn.html", "LOC-CHANGER.yaml", "style.css", "app.js",
               "licence.js"]
 MAX_BYTES = 8 * 1024 * 1024
 
@@ -48,7 +48,7 @@ def source(manifest: dict | None) -> dict:
         "developerName": "Asko",
         "subtitle": "Position de l'iPhone, déplacements, itinéraires.",
         "localizedDescription": "LOC CHANGER pour iPhone. Licence requise. Le changement de position de tout l'iPhone "
-                                "demande le mode développeur, l'app WireGuard et un appairage fait une fois avec le PC.",
+                                "demande le mode développeur, l'app gratuite Clash Mi et un appairage fait une fois avec le PC.",
         "iconURL": SITE_URL + "icon.png",
         "tintColor": "#E5383B",
         "category": "utilities",
