@@ -28,51 +28,44 @@ jobs:
       - name: Check for new release from lc-ios-code
         id: check-release
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.LC_PAT || secrets.GITHUB_TOKEN }}
         run: |
-          # Récupérer la dernière release de lc-ios-code
-          RELEASE=$(gh release view --repo bizarrement/lc-ios-code --json tagName,assets -q '.' 2>/dev/null || echo '{}')
-          TAG=$(echo "$RELEASE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('tagName',''))" 2>/dev/null || true)
+          EVENT="${{ github.event_name }}"
 
-          if [ -z "$TAG" ]; then
-            echo "Pas de release trouvée ou repo inaccessible"
-            echo "new_version=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          # Push ou workflow_dispatch : on signe toujours ce qui est dans latest/
+          if [ "$EVENT" != "schedule" ]; then
+            echo "Trigger $EVENT : signing forcé"
+            echo "new_version=true" >> "$GITHUB_OUTPUT"
+          else
+            # Schedule : vérifier si lc-ios-code a une nouvelle version
+            RELEASE=$(gh release view --repo bizarrement/lc-ios-code --json tagName,assets -q '.' 2>/dev/null || echo '{}')
+            TAG=$(echo "$RELEASE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('tagName',''))" 2>/dev/null || true)
 
-          # Version actuelle dans manifest.plist
-          CURRENT=$(grep -oP '(?<=<string>)[0-9]+\.[0-9]+\.[0-9]+(?=</string>)' manifest.plist | head -1 || echo "0.0.0")
-          REMOTE_VER=$(echo "$TAG" | grep -oP '[0-9]+\.[0-9]+\.[0-9]+' || echo "0.0.0")
+            if [ -z "$TAG" ]; then
+              echo "Pas de release trouvée ou repo inaccessible (PAT manquant ?)"
+              echo "new_version=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
 
-          echo "Version locale: $CURRENT"
-          echo "Version release: $REMOTE_VER"
+            CURRENT=$(grep -oP '(?<=<string>)[0-9]+\.[0-9]+\.[0-9]+(?=</string>)' manifest.plist | head -1 || echo "0.0.0")
+            REMOTE_VER=$(echo "$TAG" | grep -oP '[0-9]+\.[0-9]+\.[0-9]+' || echo "0.0.0")
+            echo "Version locale: $CURRENT — Version release: $REMOTE_VER"
 
-          if [ "$CURRENT" = "$REMOTE_VER" ] && [ "${{ github.event_name }}" = "schedule" ]; then
-            echo "Même version, skip (cron uniquement)"
-            echo "new_version=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+            if [ "$CURRENT" = "$REMOTE_VER" ]; then
+              echo "Même version, skip"
+              echo "new_version=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
 
-          # Télécharger le nouvel IPA depuis la release
-          IPA_URL=$(echo "$RELEASE" | python3 -c "
-          import sys, json
-          assets = json.load(sys.stdin).get('assets', [])
-          for a in assets:
-            if a['name'].endswith('.ipa'):
-              print(a['url'])
-              break
-          " 2>/dev/null || true)
-
-          if [ -n "$IPA_URL" ]; then
-            echo "Téléchargement du nouvel IPA..."
-            gh release download "$TAG" --repo bizarrement/lc-ios-code --pattern "*.ipa" --dir /tmp/new-ipa --clobber
-            NEW_IPA=$(find /tmp/new-ipa -name "*.ipa" | head -1)
+            # Télécharger le nouvel IPA depuis la release
+            gh release download "$TAG" --repo bizarrement/lc-ios-code --pattern "*.ipa" --dir /tmp/new-ipa --clobber 2>/dev/null || true
+            NEW_IPA=$(find /tmp/new-ipa -name "*.ipa" 2>/dev/null | head -1)
             if [ -n "$NEW_IPA" ]; then
               cp -f "$NEW_IPA" latest/LocChanger-unsigned.ipa
-              echo "IPA mise à jour: $TAG"
+              echo "IPA mise à jour depuis release: $TAG"
             fi
+            echo "new_version=true" >> "$GITHUB_OUTPUT"
           fi
-          echo "new_version=true" >> "$GITHUB_OUTPUT"
 
       - name: Install zsign
         if: steps.check-release.outputs.new_version != 'false'
