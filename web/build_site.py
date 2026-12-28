@@ -75,7 +75,8 @@ def main() -> None:
     (OUT / "data").mkdir(parents=True)
     for name in PAGE_FILES:
         shutil.copy2(WEB / name, OUT / name)
-    shutil.copy2(ROOT / "Resources/Assets.xcassets/Logo.imageset/logo.svg", OUT / "logo.svg")
+    logos = ROOT / "Resources/Assets.xcassets/Logo.imageset"  # dépôt public : logo.svg ; dépôt privé : sombre.svg
+    shutil.copy2(next(f for f in (logos / "logo.svg", logos / "sombre.svg") if f.exists()), OUT / "logo.svg")
     shutil.copy2(ROOT / "Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png", OUT / "icon.png")
     (OUT / ".nojekyll").write_text("", encoding="ascii")
 
